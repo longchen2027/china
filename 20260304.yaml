@@ -39,26 +39,26 @@ nameserver-policy:
      - "https://doh.pub/dns-query"
 
 proxies:
-- name: vless-reality-vision-2028-clasg
+- name: vless-reality-vision-2028-clash-v2
   type: vless
-  server: 172.197.249.37
-  port: 42241
-  uuid: db23e48e-c542-4eac-9ace-206988c487dc
+  server: 52.237.99.26
+  port: 60823
+  uuid: 853f098d-f2ae-4fa0-8682-e83614ec0952
   network: tcp
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: apple.com
   reality-opts:
-    public-key: 6hzWZ_e0iFCtPps_pkEE94ffcff9oha1CJEuhDYpZHc
-    short-id: cca8cfa2
+    public-key: AHSQ7S4lz9su_bJupwdrdnzPcWDgCQ1tQFa1K5XILUc
+    short-id: ed43e1e8
   client-fingerprint: chrome
 
-- name: vmess-ws-2028-clasg
+- name: vmess-ws-2028-clash-v2
   type: vmess
-  server: 172.197.249.37
-  port: 2095
-  uuid: db23e48e-c542-4eac-9ace-206988c487dc
+  server: 52.237.99.26
+  port: 2052
+  uuid: 853f098d-f2ae-4fa0-8682-e83614ec0952
   alterId: 0
   cipher: auto
   udp: true
@@ -66,28 +66,28 @@ proxies:
   network: ws
   servername: www.bing.com
   ws-opts:
-    path: "db23e48e-c542-4eac-9ace-206988c487dc-vm"
+    path: "853f098d-f2ae-4fa0-8682-e83614ec0952-vm"
     headers:
       Host: www.bing.com
 
-- name: hysteria2-2028-clasg
+- name: hysteria2-2028-clash-v2
   type: hysteria2
-  server: 172.197.249.37
-  port: 29376
+  server: 52.237.99.26
+  port: 42428
   ports:
-  password: db23e48e-c542-4eac-9ace-206988c487dc
+  password: 853f098d-f2ae-4fa0-8682-e83614ec0952
   alpn:
     - h3
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
 
-- name: tuic5-2028-clasg
-  server: 172.197.249.37
-  port: 50260
+- name: tuic5-2028-clash-v2
+  server: 52.237.99.26
+  port: 51971
   type: tuic
-  uuid: db23e48e-c542-4eac-9ace-206988c487dc
-  password: db23e48e-c542-4eac-9ace-206988c487dc
+  uuid: 853f098d-f2ae-4fa0-8682-e83614ec0952
+  password: 853f098d-f2ae-4fa0-8682-e83614ec0952
   alpn: [h3]
   disable-sni: true
   reduce-rtt: true
@@ -96,6 +96,7 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 
+
 proxy-groups:
 - name: 负载均衡
   type: load-balance
@@ -103,10 +104,10 @@ proxy-groups:
   interval: 300
   strategy: round-robin
   proxies:
-    - vless-reality-vision-2028-clasg
-    - vmess-ws-2028-clasg
-    - hysteria2-2028-clasg
-    - tuic5-2028-clasg
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
 
 
 - name: 自动选择
@@ -115,10 +116,10 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - vless-reality-vision-2028-clasg
-    - vmess-ws-2028-clasg
-    - hysteria2-2028-clasg
-    - tuic5-2028-clasg
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
 
 
 - name: 🌍选择代理节点
@@ -127,10 +128,10 @@ proxy-groups:
     - 负载均衡
     - 自动选择
     - DIRECT
-    - vless-reality-vision-2028-clasg
-    - vmess-ws-2028-clasg
-    - hysteria2-2028-clasg
-    - tuic5-2028-clasg
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
 
 rules:
   - GEOIP,LAN,DIRECT
