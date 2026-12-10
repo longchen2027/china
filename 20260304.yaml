@@ -40,26 +40,26 @@ nameserver-policy:
 
 
 proxies:
-- name: vless-reality-vision-2029-clash
+- name: vless-reality-vision-2027-clash-v2
   type: vless
-  server: 20.205.168.30
-  port: 28535
-  uuid: 464982c2-01c6-4986-9ceb-07c7fcafb946
+  server: 20.212.177.179
+  port: 26144
+  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
   network: tcp
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: apple.com
   reality-opts:
-    public-key: Y1zlmO65WBsM-C944BSlfsRKHIloH-elzydmXNrPrxE
-    short-id: 89fedc71
+    public-key: sAdIKyz6uNG2oGJn8mIe1Wl9yCCOwxS5rqJ99HFnWVw
+    short-id: cf5ae879
   client-fingerprint: chrome
 
-- name: vmess-ws-2029-clash
+- name: vmess-ws-2027-clash-v2
   type: vmess
-  server: 20.205.168.30
+  server: 20.212.177.179
   port: 2086
-  uuid: 464982c2-01c6-4986-9ceb-07c7fcafb946
+  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
   alterId: 0
   cipher: auto
   udp: true
@@ -67,28 +67,28 @@ proxies:
   network: ws
   servername: www.bing.com
   ws-opts:
-    path: "464982c2-01c6-4986-9ceb-07c7fcafb946-vm"
+    path: "c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15-vm"
     headers:
       Host: www.bing.com
 
-- name: hysteria2-2029-clash
+- name: hysteria2-2027-clash-v2
   type: hysteria2
-  server: 20.205.168.30
-  port: 57746
+  server: 20.212.177.179
+  port: 58849
   ports:
-  password: 464982c2-01c6-4986-9ceb-07c7fcafb946
+  password: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
   alpn:
     - h3
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
 
-- name: tuic5-2029-clash
-  server: 20.205.168.30
-  port: 18609
+- name: tuic5-2027-clash-v2
+  server: 20.212.177.179
+  port: 62271
   type: tuic
-  uuid: 464982c2-01c6-4986-9ceb-07c7fcafb946
-  password: 464982c2-01c6-4986-9ceb-07c7fcafb946
+  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
+  password: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
   alpn: [h3]
   disable-sni: true
   reduce-rtt: true
@@ -106,10 +106,10 @@ proxy-groups:
   interval: 300
   strategy: round-robin
   proxies:
-    - vless-reality-vision-2029-clash
-    - vmess-ws-2029-clash
-    - hysteria2-2029-clash
-    - tuic5-2029-clash
+    - vless-reality-vision-2027-clash-v2
+    - vmess-ws-2027-clash-v2
+    - hysteria2-2027-clash-v2
+    - tuic5-2027-clash-v2
 
 
 - name: 自动选择
@@ -118,10 +118,10 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - vless-reality-vision-2029-clash
-    - vmess-ws-2029-clash
-    - hysteria2-2029-clash
-    - tuic5-2029-clash
+    - vless-reality-vision-2027-clash-v2
+    - vmess-ws-2027-clash-v2
+    - hysteria2-2027-clash-v2
+    - tuic5-2027-clash-v2
 
 
 - name: 🌍选择代理节点
@@ -130,10 +130,10 @@ proxy-groups:
     - 负载均衡
     - 自动选择
     - DIRECT
-    - vless-reality-vision-2029-clash
-    - vmess-ws-2029-clash
-    - hysteria2-2029-clash
-    - tuic5-2029-clash
+    - vless-reality-vision-2027-clash-v2
+    - vmess-ws-2027-clash-v2
+    - hysteria2-2027-clash-v2
+    - tuic5-2027-clash-v2
 
 rules:
   - GEOIP,LAN,DIRECT
