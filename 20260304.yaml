@@ -1,65 +1,24 @@
-port: 7890
-allow-lan: true
-mode: rule
-log-level: info
-unified-delay: true
-dns:
-  enable: true
-  listen: "0.0.0.0:1053"
-  ipv6: true
-  prefer-h3: false
-  respect-rules: true
-  use-system-hosts: false
-  cache-algorithm: "arc"
-  enhanced-mode: "fake-ip"
-  fake-ip-range: "198.18.0.1/16"
-  fake-ip-filter:
-    - "+.lan"
-    - "+.local"
-    - "+.msftconnecttest.com"
-    - "+.msftncsi.com"
-    - "localhost.ptlogin2.qq.com"
-    - "localhost.sec.qq.com"
-    - "+.in-addr.arpa"
-    - "+.ip6.arpa"
-    - "time.*.com"
-    - "time.*.gov"
-    - "pool.ntp.org"
-    - "localhost.work.weixin.qq.com"
-  default-nameserver: ["223.5.5.5", "119.29.29.29"]
-  nameserver:
-    - "https://1.1.1.1/dns-query"
-    - "https://8.8.8.8/dns-query"
-  proxy-server-nameserver:
-    - "https://223.5.5.5/dns-query"
-    - "https://doh.pub/dns-query"
-nameserver-policy:
-  "geosite:cn":
-     - "https://223.5.5.5/dns-query"
-     - "https://doh.pub/dns-query"
-
-
 proxies:
-- name: vless-reality-vision-2027-clash-v2
+- name: vless-reality-vision-2028-clash-v2
   type: vless
-  server: 20.212.177.179
-  port: 26144
-  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
+  server: 20.198.169.182
+  port: 31283
+  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
   network: tcp
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: apple.com
   reality-opts:
-    public-key: sAdIKyz6uNG2oGJn8mIe1Wl9yCCOwxS5rqJ99HFnWVw
-    short-id: cf5ae879
+    public-key: VhyW4SyTmVhC8bFPJs-2MKrluRvDaiZ07oOxzwPrRXs
+    short-id: 2c1cc352
   client-fingerprint: chrome
 
-- name: vmess-ws-2027-clash-v2
+- name: vmess-ws-2028-clash-v2
   type: vmess
-  server: 20.212.177.179
-  port: 2086
-  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
+  server: 20.198.169.182
+  port: 2095
+  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
   alterId: 0
   cipher: auto
   udp: true
@@ -67,28 +26,28 @@ proxies:
   network: ws
   servername: www.bing.com
   ws-opts:
-    path: "c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15-vm"
+    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
     headers:
       Host: www.bing.com
 
-- name: hysteria2-2027-clash-v2
+- name: hysteria2-2028-clash-v2
   type: hysteria2
-  server: 20.212.177.179
-  port: 58849
-  ports:
-  password: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
+  server: 20.198.169.182
+  port: 16190
+  ports: 1000-10000
+  password: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
   alpn:
     - h3
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
 
-- name: tuic5-2027-clash-v2
-  server: 20.212.177.179
-  port: 62271
+- name: tuic5-2028-clash-v2
+  server: 20.198.169.182
+  port: 46845
   type: tuic
-  uuid: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
-  password: c04bed6b-7a3c-4e31-9a07-0c2ec32c0c15
+  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  password: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
   alpn: [h3]
   disable-sni: true
   reduce-rtt: true
@@ -97,7 +56,37 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 
+- name: vmess-tls-argo临时-2028-clash-v2
+  type: vmess
+  server: cloudflare-ech.com
+  port: 443
+  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  servername: jar-tear-uniform-jimmy.trycloudflare.com
+  ws-opts:
+    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
+    headers:
+      Host: jar-tear-uniform-jimmy.trycloudflare.com
 
+- name: vmess-argo临时-2028-clash-v2
+  type: vmess
+  server: cloudflare-ech.com
+  port: 8880
+  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: false
+  network: ws
+  servername: jar-tear-uniform-jimmy.trycloudflare.com
+  ws-opts:
+    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
+    headers:
+      Host: jar-tear-uniform-jimmy.trycloudflare.com
 
 proxy-groups:
 - name: 负载均衡
@@ -106,11 +95,12 @@ proxy-groups:
   interval: 300
   strategy: round-robin
   proxies:
-    - vless-reality-vision-2027-clash-v2
-    - vmess-ws-2027-clash-v2
-    - hysteria2-2027-clash-v2
-    - tuic5-2027-clash-v2
-
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
+    - vmess-tls-argo临时-2028-clash-v2
+    - vmess-argo临时-2028-clash-v2
 
 - name: 自动选择
   type: url-test
@@ -118,11 +108,12 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - vless-reality-vision-2027-clash-v2
-    - vmess-ws-2027-clash-v2
-    - hysteria2-2027-clash-v2
-    - tuic5-2027-clash-v2
-
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
+    - vmess-tls-argo临时-2028-clash-v2
+    - vmess-argo临时-2028-clash-v2
 
 - name: 🌍选择代理节点
   type: select
@@ -130,11 +121,12 @@ proxy-groups:
     - 负载均衡
     - 自动选择
     - DIRECT
-    - vless-reality-vision-2027-clash-v2
-    - vmess-ws-2027-clash-v2
-    - hysteria2-2027-clash-v2
-    - tuic5-2027-clash-v2
-
+    - vless-reality-vision-2028-clash-v2
+    - vmess-ws-2028-clash-v2
+    - hysteria2-2028-clash-v2
+    - tuic5-2028-clash-v2
+    - vmess-tls-argo临时-2028-clash-v2
+    - vmess-argo临时-2028-clash-v2
 rules:
   - GEOIP,LAN,DIRECT
   - GEOSITE,CN,DIRECT
