@@ -1,24 +1,24 @@
 proxies:
-- name: vless-reality-vision-2028-clash-v2
+- name: vless-reality-vision-2029-clah-v3
   type: vless
-  server: 20.198.169.182
-  port: 31283
-  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  server: 172.197.176.58
+  port: 55658
+  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
   network: tcp
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: apple.com
   reality-opts:
-    public-key: VhyW4SyTmVhC8bFPJs-2MKrluRvDaiZ07oOxzwPrRXs
-    short-id: 2c1cc352
+    public-key: ufxl-EmrWGLGyMUDdPIBP02sBDia0vy4FHy_SNkRjXY
+    short-id: b7451988
   client-fingerprint: chrome
 
-- name: vmess-ws-2028-clash-v2
+- name: vmess-ws-2029-clah-v3
   type: vmess
-  server: 20.198.169.182
-  port: 2095
-  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  server: 172.197.176.58
+  port: 2052
+  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
   alterId: 0
   cipher: auto
   udp: true
@@ -26,28 +26,28 @@ proxies:
   network: ws
   servername: www.bing.com
   ws-opts:
-    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
+    path: "a78753ff-0932-4faa-ba3a-af90cf64987d-vm"
     headers:
       Host: www.bing.com
 
-- name: hysteria2-2028-clash-v2
+- name: hysteria2-2029-clah-v3
   type: hysteria2
-  server: 20.198.169.182
-  port: 16190
-  ports: 1000-10000
-  password: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  server: 172.197.176.58
+  port: 43372
+  ports:
+  password: a78753ff-0932-4faa-ba3a-af90cf64987d
   alpn:
     - h3
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
 
-- name: tuic5-2028-clash-v2
-  server: 20.198.169.182
-  port: 46845
+- name: tuic5-2029-clah-v3
+  server: 172.197.176.58
+  port: 52270
   type: tuic
-  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
-  password: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
+  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
+  password: a78753ff-0932-4faa-ba3a-af90cf64987d
   alpn: [h3]
   disable-sni: true
   reduce-rtt: true
@@ -56,38 +56,6 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 
-- name: vmess-tls-argo临时-2028-clash-v2
-  type: vmess
-  server: cloudflare-ech.com
-  port: 443
-  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  network: ws
-  servername: jar-tear-uniform-jimmy.trycloudflare.com
-  ws-opts:
-    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
-    headers:
-      Host: jar-tear-uniform-jimmy.trycloudflare.com
-
-- name: vmess-argo临时-2028-clash-v2
-  type: vmess
-  server: cloudflare-ech.com
-  port: 8880
-  uuid: 2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: false
-  network: ws
-  servername: jar-tear-uniform-jimmy.trycloudflare.com
-  ws-opts:
-    path: "2eeb9bd6-ba7e-411b-bc8f-f26a8adfc462-vm"
-    headers:
-      Host: jar-tear-uniform-jimmy.trycloudflare.com
-
 proxy-groups:
 - name: 负载均衡
   type: load-balance
@@ -95,12 +63,10 @@ proxy-groups:
   interval: 300
   strategy: round-robin
   proxies:
-    - vless-reality-vision-2028-clash-v2
-    - vmess-ws-2028-clash-v2
-    - hysteria2-2028-clash-v2
-    - tuic5-2028-clash-v2
-    - vmess-tls-argo临时-2028-clash-v2
-    - vmess-argo临时-2028-clash-v2
+    - vless-reality-vision-2029-clah-v3
+    - vmess-ws-2029-clah-v3
+    - hysteria2-2029-clah-v3
+    - tuic5-2029-clah-v3
 
 - name: 自动选择
   type: url-test
@@ -108,12 +74,11 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - vless-reality-vision-2028-clash-v2
-    - vmess-ws-2028-clash-v2
-    - hysteria2-2028-clash-v2
-    - tuic5-2028-clash-v2
-    - vmess-tls-argo临时-2028-clash-v2
-    - vmess-argo临时-2028-clash-v2
+    - vless-reality-vision-2029-clah-v3
+    - vmess-ws-2029-clah-v3
+    - hysteria2-2029-clah-v3
+    - tuic5-2029-clah-v3
+
 
 - name: 🌍选择代理节点
   type: select
@@ -121,14 +86,15 @@ proxy-groups:
     - 负载均衡
     - 自动选择
     - DIRECT
-    - vless-reality-vision-2028-clash-v2
-    - vmess-ws-2028-clash-v2
-    - hysteria2-2028-clash-v2
-    - tuic5-2028-clash-v2
-    - vmess-tls-argo临时-2028-clash-v2
-    - vmess-argo临时-2028-clash-v2
+    - vless-reality-vision-2029-clah-v3
+    - vmess-ws-2029-clah-v3
+    - hysteria2-2029-clah-v3
+    - tuic5-2029-clah-v3
+
+
 rules:
-  - GEOIP,LAN,DIRECT
+  - GEOSITE,private,DIRECT
   - GEOSITE,CN,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
   - GEOIP,CN,DIRECT
   - MATCH,🌍选择代理节点
