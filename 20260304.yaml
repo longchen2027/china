@@ -1,24 +1,24 @@
 proxies:
-- name: vless-reality-vision-2029-clah-v3
+- name: vless-reality-vision-2027-clash-v3
   type: vless
-  server: 172.197.176.58
-  port: 55658
-  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
+  server: 20.210.194.189
+  port: 62553
+  uuid: d34446fc-3de2-418b-ae79-d715ff97c404
   network: tcp
   udp: true
   tls: true
   flow: xtls-rprx-vision
   servername: apple.com
   reality-opts:
-    public-key: ufxl-EmrWGLGyMUDdPIBP02sBDia0vy4FHy_SNkRjXY
-    short-id: b7451988
+    public-key: TwiRAzIPbYAOcyu_atig9BV1ZgulzA-PHRJi81AeAXw
+    short-id: 2d11818b
   client-fingerprint: chrome
 
-- name: vmess-ws-2029-clah-v3
+- name: vmess-ws-2027-clash-v3
   type: vmess
-  server: 172.197.176.58
-  port: 2052
-  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
+  server: 20.210.194.189
+  port: 2086
+  uuid: d34446fc-3de2-418b-ae79-d715ff97c404
   alterId: 0
   cipher: auto
   udp: true
@@ -26,28 +26,28 @@ proxies:
   network: ws
   servername: www.bing.com
   ws-opts:
-    path: "a78753ff-0932-4faa-ba3a-af90cf64987d-vm"
+    path: "d34446fc-3de2-418b-ae79-d715ff97c404-vm"
     headers:
       Host: www.bing.com
 
-- name: hysteria2-2029-clah-v3
+- name: hysteria2-2027-clash-v3
   type: hysteria2
-  server: 172.197.176.58
-  port: 43372
+  server: 20.210.194.189
+  port: 57417
   ports:
-  password: a78753ff-0932-4faa-ba3a-af90cf64987d
+  password: d34446fc-3de2-418b-ae79-d715ff97c404
   alpn:
     - h3
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
 
-- name: tuic5-2029-clah-v3
-  server: 172.197.176.58
-  port: 52270
+- name: tuic5-2027-clash-v3
+  server: 20.210.194.189
+  port: 18652
   type: tuic
-  uuid: a78753ff-0932-4faa-ba3a-af90cf64987d
-  password: a78753ff-0932-4faa-ba3a-af90cf64987d
+  uuid: d34446fc-3de2-418b-ae79-d715ff97c404
+  password: d34446fc-3de2-418b-ae79-d715ff97c404
   alpn: [h3]
   disable-sni: true
   reduce-rtt: true
@@ -56,6 +56,7 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 
+
 proxy-groups:
 - name: 负载均衡
   type: load-balance
@@ -63,10 +64,10 @@ proxy-groups:
   interval: 300
   strategy: round-robin
   proxies:
-    - vless-reality-vision-2029-clah-v3
-    - vmess-ws-2029-clah-v3
-    - hysteria2-2029-clah-v3
-    - tuic5-2029-clah-v3
+    - vless-reality-vision-2027-clash-v3
+    - vmess-ws-2027-clash-v3
+    - hysteria2-2027-clash-v3
+    - tuic5-2027-clash-v3
 
 - name: 自动选择
   type: url-test
@@ -74,11 +75,10 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - vless-reality-vision-2029-clah-v3
-    - vmess-ws-2029-clah-v3
-    - hysteria2-2029-clah-v3
-    - tuic5-2029-clah-v3
-
+    - vless-reality-vision-2027-clash-v3
+    - vmess-ws-2027-clash-v3
+    - hysteria2-2027-clash-v3
+    - tuic5-2027-clash-v3
 
 - name: 🌍选择代理节点
   type: select
@@ -86,12 +86,10 @@ proxy-groups:
     - 负载均衡
     - 自动选择
     - DIRECT
-    - vless-reality-vision-2029-clah-v3
-    - vmess-ws-2029-clah-v3
-    - hysteria2-2029-clah-v3
-    - tuic5-2029-clah-v3
-
-
+    - vless-reality-vision-2027-clash-v3
+    - vmess-ws-2027-clash-v3
+    - hysteria2-2027-clash-v3
+    - tuic5-2027-clash-v3
 rules:
   - GEOSITE,private,DIRECT
   - GEOSITE,CN,DIRECT
