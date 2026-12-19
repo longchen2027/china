@@ -1,0 +1,56 @@
+mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+proxies:
+  - name: "vless-Singapore-01"
+    type: vless
+    server: cdn.intretech.cn
+    port: 443
+    uuid: "2650e274-b3bf-47eb-ba88-e1fe983e64b2"
+    network: ws
+    tls: true
+    udp: true
+    servername: cdn.intretech.cn
+    alpn:
+      - http/1.1
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/encrypt"
+      headers:
+        Host: cdn.intretech.cn
+
+  - name: "vmess-Singapore-02"
+    type: vmess
+    server: cdn.intretech.cn
+    port: 2053
+    uuid: "2650e274-b3bf-47eb-ba88-e1fe983e64b2"
+    alterId: 0
+    cipher: auto
+    network: ws
+    tls: true
+    udp: true
+    servername: cdn.intretech.cn
+    alpn:
+      - http/1.1
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/encrypt02"
+      headers:
+        Host: cdn.intretech.cn
+
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "vless-Singapore-01"
+      - "vmess-Singapore-02"
+      - "DIRECT"
+
+rules:
+  - DOMAIN-SUFFIX,intretech.com,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
