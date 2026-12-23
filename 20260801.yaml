@@ -7,7 +7,7 @@ ipv6: false
 proxies:
   - name: "vless-Singapore-01"
     type: vless
-    server: 141.101.115.187
+    server: cdn.intretech.cn
     port: 443
     uuid: "2650e274-b3bf-47eb-ba88-e1fe983e64b2"
     network: ws
@@ -24,7 +24,7 @@ proxies:
 
   - name: "vmess-Singapore-02"
     type: vmess
-    server: 141.101.115.187
+    server: cdn.intretech.cn
     port: 2053
     uuid: "2650e274-b3bf-47eb-ba88-e1fe983e64b2"
     alterId: 0
