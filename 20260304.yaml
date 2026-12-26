@@ -91,7 +91,6 @@ proxy-groups:
     - hysteria2-2027-clash-v3
     - tuic5-2027-clash-v3
 rules:
-  - GEOSITE,private,DIRECT
   - GEOSITE,CN,DIRECT
   - GEOIP,LAN,DIRECT,no-resolve
   - GEOIP,CN,DIRECT
