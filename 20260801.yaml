@@ -7,7 +7,7 @@ ipv6: false
 proxies:
 - name: "vless-Singapore-01-80xc1q2pok"
   type: vless
-  server: 104.19.47.116
+  server: 162.159.160.90
   port: 443
   uuid: 2650e274-b3bf-47eb-ba88-e1fe983e64b2
   tls: true
