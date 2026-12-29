@@ -56,6 +56,21 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
 
+- name: vless-Singapore-01-80xc1q2pok
+  type: vless
+  server: cdn.quxueb.com
+  port: 443
+  uuid: 2650e274-b3bf-47eb-ba88-e1fe983e64b2
+  tls: true
+  servername: cdn.intretech.cn
+  client-fingerprint: chrome
+  alpn:
+    - http/1.1
+  network: ws
+  ws-opts:
+    path: /encrypt
+    headers:
+      Host: cdn.intretech.cn
 
 proxy-groups:
 - name: 负载均衡
@@ -68,6 +83,7 @@ proxy-groups:
     - vmess-ws-2027-clash-v3
     - hysteria2-2027-clash-v3
     - tuic5-2027-clash-v3
+    - vless-Singapore-01-80xc1q2pok
 
 - name: 自动选择
   type: url-test
@@ -79,6 +95,7 @@ proxy-groups:
     - vmess-ws-2027-clash-v3
     - hysteria2-2027-clash-v3
     - tuic5-2027-clash-v3
+    - vless-Singapore-01-80xc1q2pok
 
 - name: 🌍选择代理节点
   type: select
@@ -90,6 +107,8 @@ proxy-groups:
     - vmess-ws-2027-clash-v3
     - hysteria2-2027-clash-v3
     - tuic5-2027-clash-v3
+    - vless-Singapore-01-80xc1q2pok
+
 rules:
   - GEOSITE,CN,DIRECT
   - GEOIP,LAN,DIRECT,no-resolve
